@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  package-tests:
+    name: Package unit tests
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run Swift package tests
+        run: swift test
+
+  # Enable this job after you create the DemoApp Xcode project (Week 1, Day 4).
+  # It runs the UI performance tests on a simulator and fails the PR
+  # if results are worse than the baselines saved in the project.
+  # demo-performance-tests:
+  #   name: Demo app performance tests
+  #   runs-on: macos-15
+  #   steps:
+  #     - uses: actions/checkout@v4
+  #     - name: Run UI performance tests
+  #       run: |
+  #         xcodebuild test \
+  #           -project Examples/DemoApp/DemoApp.xcodeproj \
+  #           -scheme DemoApp \
+  #           -destination 'platform=iOS Simulator,name=iPhone 16'
