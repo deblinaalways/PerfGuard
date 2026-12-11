@@ -1,5 +1,6 @@
 # PerfGuard
-
+[![CI](https://github.com/deblinaalways/PerfGuard/actions/workflows/ci.yml/badge.svg)](https://github.com/deblinaalways/PerfGuard/actions/workflows/ci.yml)
+[](https://github.com/deblinaalways/PerfGuard/actions/workflows/ci.yml/badge.svg)
 Catch iOS performance regressions before they ship.
 
 PerfGuard is a small Swift package that makes app performance visible and testable:
